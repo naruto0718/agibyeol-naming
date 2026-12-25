@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아기별 작명소 ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR (300, 400, 500, 700) & Fallback용 Jua, Gaegu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F2',
+            peach: '#FFB5A7',
+            'peach-dark': '#F28482',
+            butter: '#FFE5B4',
+            'butter-dark': '#F6BD60',
+            mint: '#B7E4C7',
+            'mint-dark': '#74C69D',
+            lavender: '#D8B4E2',
+            'lavender-dark': '#B388EB',
+            sky: '#BDE0FE',
+            cocoa: '#5C4B43',
+            'cocoa-light': '#8A766C',
+          },
+          fontFamily: {
+            cute: ['"HakgyoansimDunggeunmisoTTF-B"', '"Jua"', '"Gaegu"', 'sans-serif'],
+            title: ['"HakgyoansimDunggeunmisoTTF-B"', '"Jua"', '"Gaegu"', 'sans-serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 24px -6px rgba(92, 75, 67, 0.08), 0 4px 10px -4px rgba(255, 181, 167, 0.25)',
+            card: '0 10px 30px -10px rgba(92, 75, 67, 0.1)',
+            btn: '0 6px 16px -4px rgba(242, 132, 130, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 제목 폰트: 학교안심 둥근미소 (눈누 CDN) */
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmisoTTF-B';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* 폰트 CSS 변수 정의 */
+    :root {
+      --font-title: 'HakgyoansimDunggeunmisoTTF-B', 'Jua', 'Gaegu', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    /* 커스텀 부드러운 스타일 및 애니메이션 */
+    body {
+      font-family: var(--font-body);
+      background-color: #FFF9F2;
+      color: #5C4B43;
+      background-image:
+        radial-gradient(#FFE5B4 1.2px, transparent 1.2px),
+        radial-gradient(#FFB5A7 1.2px, #FFF9F2 1.2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* 제목 요소 및 포인트 클래스에 둥근안심미소 폰트 적용 */
+    h1, h2, h3, .font-title, .font-cute {
+      font-family: var(--font-title);
+    }
+
+    /* 입력 폼 및 본문 요소에 Noto Sans KR 폰트 명시 */
+    input, select, textarea {
+      font-family: var(--font-body);
+    }
+
+    /* 탭 전환 페이드 인 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 둥실둥실 떠다니는 별 애니메이션 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* 토스트 팝업 */
+    #toast {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FCD5CE;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFB5A7;
+    }
+
+    /* 버튼 누름 효과 */
+    .btn-bouncy {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-bouncy:active {
+      transform: scale(0.96);
+    }
+
+    /* 1등 왕관 반짝임 */
+    @keyframes crownBounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+    .crown-bounce {
+      display: inline-block;
+      animation: crownBounce 2s ease-in-out infinite;
+    }
+
+    /* 직접 추가된 이름 카드 강조 반짝임 */
+    @keyframes newlyAddedGlow {
+      0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(179, 136, 235, 0.75); }
+      45% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(179, 136, 235, 0.25); }
+      100% { transform: scale(1); box-shadow: 0 10px 30px -10px rgba(92, 75, 67, 0.1); }
+    }
+    .newly-added-highlight {
+      animation: newlyAddedGlow 1.6s ease-out;
+      border-color: #B388EB !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-20">
+
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFF9F2]/90 border-b border-[#F3E5D8]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- 로고 -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('input')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FFE5B4] to-[#FFB5A7] flex items-center justify-center shadow-soft float-slow">
+          <!-- 귀여운 아기별 SVG 아이콘 -->
+          <svg class="w-7 h-7 text-white drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7L12 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-cute text-2xl text-cocoa tracking-wide leading-tight flex items-center gap-1.5">
+            아기별 작명소 <span class="text-base">🍼</span>
+          </h1>
+          <p class="text-[11px] text-cocoa-light font-medium">우리 아기에게 선물하는 따뜻한 첫 이름</p>
+        </div>
+      </div>
+
+      <!-- 상단 4단계 네비게이션 탭 -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-[#F3E5D8] shadow-sm w-full sm:w-auto overflow-x-auto">
+        <button data-tab="input" onclick="switchTab('input')" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all">
+          1. 부모 정보
+        </button>
+        <button data-tab="saju" onclick="switchTab('saju')" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all">
+          2. 사주 분석
+        </button>
+        <button data-tab="recommend" onclick="switchTab('recommend')" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all">
+          3. 이름 추천
+        </button>
+        <button data-tab="vote" onclick="switchTab('vote')" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all relative">
+          4. 투표함
+          <span id="vote-badge-count" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-sans font-bold rounded-full bg-peach-dark text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- ========================================== -->
+    <!-- 1. 엄마·아빠 정보 입력 화면 -->
+    <!-- ========================================== -->
+    <section id="tab-input" class="tab-panel active">
+      <!-- 인트로 배너 -->
+      <div class="bg-gradient-to-r from-[#FFF0EB] via-[#FFF9E6] to-[#EEF9F1] rounded-3xl p-6 sm:p-8 border border-[#F3E5D8] shadow-soft mb-6 text-center relative overflow-hidden">
+        <div class="absolute -top-4 -left-4 w-20 h-20 rounded-full bg-[#FFE5B4]/40 blur-xl"></div>
+        <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-[#FFB5A7]/30 blur-xl"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/80 text-xs font-semibold text-peach-dark border border-peach/40 mb-2">
+          ✨ 사주팔자 기반 감성 작명
+        </span>
+        <h2 class="font-cute text-2xl sm:text-3xl text-cocoa mb-2">
+          소중한 우리 아기의 첫 번째 선물을 준비해요
+        </h2>
+        <p class="text-sm text-cocoa-light max-w-xl mx-auto leading-relaxed">
+          엄마와 아빠의 생년월일을 입력하면 두 분의 오행(목·화·토·금·수) 기운을 따뜻하게 분석해<br class="hidden sm:inline" />
+          아기에게 꼭 필요한 기운을 담은 예쁜 이름을 추천해 드릴게요.
+        </p>
+      </div>
+
+      <!-- 아빠 & 엄마 정보 입력 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <!-- 아빠 정보 카드 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#E6EEF8] shadow-card">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-[#E0F2FE] flex items-center justify-center text-xl">👨🏻</div>
+            <div>
+              <h3 class="font-cute text-lg text-cocoa">아빠 정보</h3>
+              <p class="text-xs text-cocoa-light">생년월일과 태어난 시간을 알려주세요</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">아빠 이름 (선택)</label>
+              <input id="dad-name" type="text" placeholder="예: 이주영" value="이주영"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-sky" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-cocoa-light">생년월일</label>
+                <div class="flex items-center gap-2 text-xs">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="dad-cal" value="solar" checked class="accent-[#74C69D]" /> 양력
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="dad-cal" value="lunar" class="accent-[#74C69D]" /> 음력
+                  </label>
+                </div>
+              </div>
+              <input id="dad-birth" type="date" value="1989-07-29"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-sky" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">태어난 시간</label>
+              <select id="dad-time"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-sky">
+                <option value="unknown">모름 (괜찮아요!)</option>
+                <option value="ja">자시 (23:30 ~ 01:29)</option>
+                <option value="chuk">축시 (01:30 ~ 03:29)</option>
+                <option value="in">인시 (03:30 ~ 05:29)</option>
+                <option value="myo">묘시 (05:30 ~ 07:29)</option>
+                <option value="jin" selected>진시 (07:30 ~ 09:29)</option>
+                <option value="sa">사시 (09:30 ~ 11:29)</option>
+                <option value="o">오시 (11:30 ~ 13:29)</option>
+                <option value="mi">미시 (13:30 ~ 15:29)</option>
+                <option value="sin">신시 (15:30 ~ 17:29)</option>
+                <option value="yu">유시 (17:30 ~ 19:29)</option>
+                <option value="sul">술시 (19:30 ~ 21:29)</option>
+                <option value="hae">해시 (21:30 ~ 23:29)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 엄마 정보 카드 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#FBE4E0] shadow-card">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-[#FFE4E1] flex items-center justify-center text-xl">👩🏻</div>
+            <div>
+              <h3 class="font-cute text-lg text-cocoa">엄마 정보</h3>
+              <p class="text-xs text-cocoa-light">생년월일과 태어난 시간을 알려주세요</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">엄마 이름 (선택)</label>
+              <input id="mom-name" type="text" placeholder="예: 이미정" value="이미정"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-peach" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-cocoa-light">생년월일</label>
+                <div class="flex items-center gap-2 text-xs">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="mom-cal" value="solar" checked class="accent-[#F28482]" /> 양력
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="mom-cal" value="lunar" class="accent-[#F28482]" /> 음력
+                  </label>
+                </div>
+              </div>
+              <input id="mom-birth" type="date" value="1989-10-30"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-peach" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">태어난 시간</label>
+              <select id="mom-time"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-peach">
+                <option value="unknown">모름 (괜찮아요!)</option>
+                <option value="ja">자시 (23:30 ~ 01:29)</option>
+                <option value="chuk" selected>축시 (01:30 ~ 03:29)</option>
+                <option value="in">인시 (03:30 ~ 05:29)</option>
+                <option value="myo">묘시 (05:30 ~ 07:29)</option>
+                <option value="jin">진시 (07:30 ~ 09:29)</option>
+                <option value="sa">사시 (09:30 ~ 11:29)</option>
+                <option value="o">오시 (11:30 ~ 13:29)</option>
+                <option value="mi">미시 (13:30 ~ 15:29)</option>
+                <option value="sin">신시 (15:30 ~ 17:29)</option>
+                <option value="yu">유시 (17:30 ~ 19:29)</option>
+                <option value="sul">술시 (19:30 ~ 21:29)</option>
+                <option value="hae">해시 (21:30 ~ 23:29)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 아기 정보 입력 카드 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#F3E5D8] shadow-card mb-7">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-10 h-10 rounded-2xl bg-[#FFF3CD] flex items-center justify-center text-xl">👶🏻</div>
+          <div>
+            <h3 class="font-cute text-lg text-cocoa">우리 아기 기본 정보</h3>
+            <p class="text-xs text-cocoa-light">성과 성별을 입력하면 더 딱 맞는 이름을 조합해 드려요</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-cocoa-light mb-1">아기 성(姓)</label>
+            <input id="baby-surname" type="text" maxlength="2" placeholder="예: 이, 김, 박" value="이"
+              class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-butter-dark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cocoa-light mb-1">아기 성별</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-gender="girl" onclick="selectGender('girl')" class="gender-btn py-2.5 rounded-2xl border text-xs font-cute transition-all">딸 🎀</button>
+              <button type="button" data-gender="boy" onclick="selectGender('boy')" class="gender-btn py-2.5 rounded-2xl border text-xs font-cute transition-all">아들 💙</button>
+              <button type="button" data-gender="all" onclick="selectGender('all')" class="gender-btn py-2.5 rounded-2xl border text-xs font-cute transition-all">몰라요 ✨</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cocoa-light mb-1">출산 예정일 (선택)</label>
+            <input id="baby-due" type="date" value="2027-07-11"
+              class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-butter-dark" />
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA 버튼 -->
+      <div class="text-center">
+        <button onclick="analyzeAndGo()" class="btn-bouncy inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#FFB5A7] to-[#F28482] text-white font-cute text-lg shadow-btn hover:brightness-105">
+          <span>우리 아기 사주 보러가기</span>
+          <span class="text-xl">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. 사주팔자 오행 분석 화면 -->
+    <!-- ========================================== -->
+    <section id="tab-saju" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="font-cute text-2xl text-cocoa flex items-center gap-2">
+            <span>🔮</span> 엄마·아빠 사주팔자 오행 분석
+          </h2>
+          <p id="saju-subtitle" class="text-xs sm:text-sm text-cocoa-light">두 분의 기운을 모아 아기에게 가장 조화로운 오행을 찾았어요.</p>
+        </div>
+        <button onclick="switchTab('input')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white border border-[#F0E4D8] text-xs font-semibold text-cocoa-light hover:bg-[#FFF5EC] transition">
+          ← 정보 다시 입력하기
+        </button>
+      </div>
+
+      <!-- 부모 간지(천간/지지) 요약 카드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div id="dad-ganji-card" class="bg-white rounded-3xl p-5 border border-[#E6EEF8] shadow-card"></div>
+        <div id="mom-ganji-card" class="bg-white rounded-3xl p-5 border border-[#FBE4E0] shadow-card"></div>
+      </div>
+
+      <!-- 오행 비율 시각화 (도넛 + 막대) -->
+      <div class="bg-white rounded-3xl p-6 border border-[#F3E5D8] shadow-card mb-5">
+        <h3 class="font-cute text-lg text-cocoa mb-4 flex items-center gap-2">
+          <span>🌈</span> 우리 가족 오행 에너지 분포
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- SVG 도넛 차트 -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-48 h-48">
+              <svg id="saju-donut-svg" viewBox="0 0 42 42" class="w-full h-full -rotate-90"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span class="text-xs text-cocoa-light font-medium">채워줄 기운</span>
+                <span id="donut-center-element" class="font-cute text-xl text-peach-dark mt-0.5">목(木)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오행 가로 막대 그래프 -->
+          <div id="saju-bars-container" class="md:col-span-7 space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- 따뜻한 해설 카드 & 추천 오행 키워드 -->
+      <div class="bg-gradient-to-br from-[#FFF4EB] via-[#FFF9F2] to-[#F3ECFB] rounded-3xl p-6 border border-[#F3E5D8] shadow-soft mb-7">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm">
+            💌
+          </div>
+          <div class="flex-1">
+            <h3 class="font-cute text-lg text-cocoa mb-1.5">아기별 작명소의 따뜻한 풀이</h3>
+            <p id="saju-interpretation" class="text-sm text-cocoa leading-relaxed mb-4"></p>
+            <div>
+              <span class="block text-xs font-semibold text-cocoa-light mb-2">아기에게 채워주면 좋은 오행 키워드</span>
+              <div id="saju-keyword-badges" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="switchTab('recommend')" class="btn-bouncy inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#74C69D] to-[#52B788] text-white font-cute text-lg shadow-soft hover:brightness-105">
+          <span>맞춤 아기 이름 추천받기</span>
+          <span>🌿</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 맞춤 이름 추천 화면 -->
+    <!-- ========================================== -->
+    <section id="tab-recommend" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-cute text-2xl text-cocoa flex items-center gap-2">
+            <span>🌟</span> 우리 아기 맞춤 이름 추천
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoa-light">마음에 드는 이름을 투표함에 담아 가족들과 함께 골라보세요! 담긴 이름과 아직 담지 않은 이름이 아래에 나뉘어 보여요.</p>
+        </div>
+        <button onclick="switchTab('vote')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#FFE5B4] text-cocoa font-cute text-sm shadow-sm hover:bg-[#FBD896] transition">
+          투표함 보러가기 →
+        </button>
+      </div>
+
+      <!-- 이름 스타일 필터 + 찜한 이름만 보기 -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-3">
+        <button data-filter="all" onclick="setStyleFilter('all')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border transition-all">전체</button>
+        <button data-filter="warm" onclick="setStyleFilter('warm')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border transition-all">다정하고 따뜻한</button>
+        <button data-filter="modern" onclick="setStyleFilter('modern')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border transition-all">세련되고 현대적인</button>
+        <button data-filter="pure" onclick="setStyleFilter('pure')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border transition-all">순우리말 느낌</button>
+        <button data-filter="smart" onclick="setStyleFilter('smart')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border transition-all">총명하고 반듯한</button>
+        <span class="w-px h-5 bg-[#F0E4D8] shrink-0 mx-0.5"></span>
+        <button id="liked-only-btn" onclick="toggleLikedOnly()" class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border border-[#F0E4D8] bg-white text-cocoa-light hover:bg-[#FFF5EC] transition-all">
+          ❤️ 찜한 이름만
+        </button>
+      </div>
+
+      <!-- 오행별 필터 (사주 보완 오행 강조 & 클릭 시 바로 필터링) -->
+      <div class="mb-5 bg-white/80 rounded-2xl p-3 border border-[#F3E5D8] shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2 px-1">
+          <span class="text-xs font-semibold text-cocoa flex items-center gap-1.5">
+            <span>🌈</span> 오행으로 이름 모아보기
+          </span>
+          <span id="element-filter-hint" class="text-[11px] text-peach-dark font-medium"></span>
+        </div>
+        <div id="element-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+
+      <!-- (A) 상단 섹션: 투표함에 담긴 이름 -->
+      <div class="mb-6 bg-gradient-to-br from-[#F2FBF5] via-[#FFFDFB] to-[#FFF5F0] rounded-3xl p-4 sm:p-5 border-2 border-[#B7E4C7]/80 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-2xl bg-[#E8F8EE] border border-[#B7E4C7] flex items-center justify-center text-base">🗳️</span>
+            <h3 class="font-cute text-lg text-cocoa">투표함에 담긴 이름</h3>
+            <span id="in-vote-count-badge" class="px-2.5 py-0.5 rounded-full bg-[#74C69D] text-white text-xs font-bold">0</span>
+          </div>
+          <span class="text-[11px] text-cocoa-light">4단계 가족·친구 투표함과 실시간으로 연결돼요</span>
+        </div>
+        <div id="in-vote-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- (B) 하단 섹션: 아직 투표함에 담지 않은 이름 -->
+      <div class="mb-8 bg-white/75 rounded-3xl p-4 sm:p-5 border border-[#F3E5D8] shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-2xl bg-[#FFF3CD] flex items-center justify-center text-base">✨</span>
+            <h3 class="font-cute text-lg text-cocoa">아직 투표함에 담지 않은 이름</h3>
+            <span id="not-in-vote-count-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFE5B4] text-cocoa text-xs font-bold">0</span>
+          </div>
+          <span class="text-[11px] text-cocoa-light">‘+ 투표함에 담기’ 버튼을 누르면 위 구역으로 이동해요</span>
+        </div>
+        <div id="not-in-vote-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 직접 이름 추가하기 카드 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#F3E5D8] shadow-card">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-10 h-10 rounded-2xl bg-[#F3ECFB] flex items-center justify-center text-xl">✍️</div>
+          <div>
+            <h3 class="font-cute text-lg text-cocoa">직접 떠올린 이름 추가하기</h3>
+            <p class="text-xs text-cocoa-light">한글 이름을 입력하면 어울리는 인명용 한자를 자동으로 조합해 드려요</p>
+          </div>
+        </div>
+        <form id="custom-name-form" onsubmit="addCustomName(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="custom-first" type="text" required maxlength="3" placeholder="이름 (예: 하온)" oninput="onCustomFirstInput(this.value)"
+            class="sm:col-span-3 px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <input id="custom-hanja" type="text" placeholder="한자/풀이 (자동 조합됨)"
+            class="sm:col-span-3 px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <select id="custom-style"
+            class="sm:col-span-3 px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-lavender">
+            <option value="warm">다정하고 따뜻한</option>
+            <option value="modern">세련되고 현대적인</option>
+            <option value="pure">순우리말 느낌</option>
+            <option value="smart">총명하고 반듯한</option>
+          </select>
+          <select id="custom-element"
+            class="sm:col-span-3 px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-lavender">
+            <option value="목">🌿 목(木) 기운</option>
+            <option value="화">🔥 화(火) 기운</option>
+            <option value="토">⛰️ 토(土) 기운</option>
+            <option value="금">✨ 금(金) 기운</option>
+            <option value="수">💧 수(水) 기운</option>
+          </select>
+
+          <!-- 실시간 한글 → 한자 자동 추천·조합 영역 -->
+          <div id="hanja-auto-box" class="hidden sm:col-span-12 rounded-2xl bg-gradient-to-br from-[#FAF5FF] via-[#FFFDFB] to-[#FFF5F0] border border-[#E9D5FF] p-4 space-y-3 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-full bg-[#F3ECFB] text-[#7C3AED] text-[10px] font-bold shrink-0">추천 한자 조합</span>
+                <p id="hanja-preview-text" class="text-sm text-cocoa font-semibold truncate"></p>
+              </div>
+              <button type="button" onclick="shuffleHanjaCombo()" class="btn-bouncy px-3 py-1.5 rounded-full bg-white border border-[#D8B4E2] text-[#7C3AED] text-xs font-cute shadow-sm hover:bg-[#F3ECFB]">
+                🔄 다른 조합 추천
+              </button>
+            </div>
+            <div id="hanja-syllable-rows" class="space-y-2.5"></div>
+          </div>
+
+          <input id="custom-meaning" type="text" required placeholder="담긴 뜻이나 느낌을 짧게 적어주세요"
+            class="sm:col-span-9 px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <button type="submit" class="sm:col-span-3 btn-bouncy px-4 py-2.5 rounded-2xl bg-lavender-dark text-white font-cute text-sm shadow-sm hover:brightness-105">
+            + 이름 추가하기
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. 가족·친구 투표함 & 반응 보기 화면 -->
+    <!-- ========================================== -->
+    <section id="tab-vote" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-cute text-2xl text-cocoa flex items-center gap-2">
+            <span>💌</span> 가족·친구 투표함 & 반응
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoa-light">사랑하는 사람들의 투표와 따뜻한 응원 한마디를 한눈에 모아봐요.</p>
+        </div>
+        <button onclick="copyVoteLink()" class="btn-bouncy self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-peach text-peach-dark font-cute text-sm shadow-sm hover:bg-[#FFF0EB]">
+          <span>🔗</span> 투표 링크 복사하기
+        </button>
+      </div>
+
+      <!-- 실시간 득표 현황 요약 (도넛 차트 + 순위 막대) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#F3E5D8] shadow-card mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4 flex flex-col items-center">
+            <div class="relative w-44 h-44">
+              <svg id="vote-donut-svg" viewBox="0 0 42 42" class="w-full h-full -rotate-90"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span class="text-[11px] text-cocoa-light">총 투표수</span>
+                <span id="total-votes-num" class="font-cute text-2xl text-cocoa">0표</span>
+              </div>
+            </div>
+          </div>
+          <div id="vote-progress-list" class="md:col-span-8 space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- 직접 투표하기 & 응원 코멘트 남기기 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 투표 참여 폼 -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#FFF5F0] to-[#FFFBEF] rounded-3xl p-5 sm:p-6 border border-[#F3E5D8] shadow-soft h-fit">
+          <h3 class="font-cute text-lg text-cocoa mb-3 flex items-center gap-1.5">
+            <span>🗳️</span> 지금 바로 투표 & 응원 남기기
+          </h3>
+          <form onsubmit="submitVote(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">어떤 이름을 응원할까요?</label>
+              <select id="vote-candidate-select" class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-peach"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">나의 역할 (가족/친구)</label>
+              <select id="vote-role" class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-peach">
+                <option value="외할머니">외할머니 👵🏻</option>
+                <option value="할머니">할머니 👵🏻</option>
+                <option value="외할아버지">외할아버지 👴🏻</option>
+                <option value="할아버지">할아버지 👴🏻</option>
+                <option value="이모">이모 🙋🏻‍♀️</option>
+                <option value="고모">고모 🙋🏻‍♀️</option>
+                <option value="삼촌">삼촌 🙋🏻‍♂️</option>
+                <option value="엄마 친구">엄마 친구 🌷</option>
+                <option value="아빠 친구">아빠 친구 ⭐</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">이모지 반응 선택</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-emoji="😍" onclick="selectEmoji('😍')" class="emoji-btn py-2 rounded-2xl border bg-white text-xl transition-all">😍</button>
+                <button type="button" data-emoji="🥰" onclick="selectEmoji('🥰')" class="emoji-btn py-2 rounded-2xl border bg-white text-xl transition-all">🥰</button>
+                <button type="button" data-emoji="✨" onclick="selectEmoji('✨')" class="emoji-btn py-2 rounded-2xl border bg-white text-xl transition-all">✨</button>
+                <button type="button" data-emoji="🍀" onclick="selectEmoji('🍀')" class="emoji-btn py-2 rounded-2xl border bg-white text-xl transition-all">🍀</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa-light mb-1">짧은 응원 코멘트</label>
+              <input id="vote-comment" type="text" maxlength="60" placeholder="예: 부를 때마다 기분 좋아지는 이름이에요!"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#F0E4D8] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-peach" />
+            </div>
+            <button type="submit" class="w-full btn-bouncy py-3 rounded-2xl bg-gradient-to-r from-[#FFB5A7] to-[#F28482] text-white font-cute text-base shadow-btn hover:brightness-105">
+              소중한 한 표 보내기 💕
+            </button>
+          </form>
+        </div>
+
+        <!-- 실시간 반응 & 댓글 목록 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-[#F3E5D8] shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-cute text-lg text-cocoa flex items-center gap-1.5">
+              <span>💬</span> 도착한 응원 메시지
+            </h3>
+            <span id="comment-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFF3CD] text-cocoa">0개</span>
+          </div>
+          <div id="comments-feed" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-full bg-[#5C4B43] text-white text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">알림 메시지</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 전역 상수 및 데이터
+    // ==========================================
+    const STORAGE_KEY = 'baby_star_naming_state_v3';
+
+    const HEAVENLY_STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+    const STEM_ELEMENTS = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+    const EARTHLY_BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+    const BRANCH_ELEMENTS = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
+    const ZODIAC_ANIMALS = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+
+    const ELEMENT_META = {
+      '목': { label: '목(木)', emoji: '🌿', color: '#74C69D', bg: '#E8F8EE', desc: '성장·생기·따뜻한 배려', keywords: ['푸른 숲', '생기 넘치는', '자라나는 희망', '다정함'] },
+      '화': { label: '화(火)', emoji: '🔥', color: '#F28482', bg: '#FDECEB', desc: '열정·빛·밝은 에너지', keywords: ['따스한 햇살', '반짝이는', '밝은 미소', '사랑스러움'] },
+      '토': { label: '토(土)', emoji: '⛰️', color: '#F6BD60', bg: '#FFF6E5', desc: '포용·안정·든든한 믿음', keywords: ['포근한 대지', '든든한', '평온한 마음', '조화'] },
+      '금': { label: '금(金)', emoji: '✨', color: '#A8B2C1', bg: '#F1F5F9', desc: '총명·결실·맑은 기품', keywords: ['영롱한 보석', '맑은 지혜', '반듯한 품성', '빛나는 결실'] },
+      '수': { label: '수(水)', emoji: '💧', color: '#74B9FF', bg: '#EAF4FF', desc: '지혜·유연·깊은 마음', keywords: ['맑은 샘물', '깊은 지혜', '부드러운 힘', '청아함'] },
+    };
+
+    const VOTE_COLORS = ['#FFB5A7', '#B7E4C7', '#FFE5B4', '#D8B4E2', '#BDE0FE', '#F4ACB7', '#A8DADC', '#FFD6A5'];
+
+    // 인명용 자주 쓰이는 한글 → 한자 사전 (한자, 뜻과 음, 오행)
+    const HANJA_DICT = {
+      '서': [{ c: '瑞', m: '상서로울 서', e: '금' }, { c: '書', m: '글 서', e: '금' }, { c: '舒', m: '편안할 서', e: '금' }, { c: '徐', m: '천천히 서', e: '금' }],
+      '아': [{ c: '雅', m: '맑을 아', e: '목' }, { c: '亞', m: '버금 아', e: '토' }, { c: '兒', m: '아이 아', e: '금' }],
+      '하': [{ c: '夏', m: '여름 하', e: '화' }, { c: '河', m: '물 하', e: '수' }, { c: '賀', m: '하례할 하', e: '수' }],
+      '윤': [{ c: '允', m: '진실로 윤', e: '토' }, { c: '潤', m: '윤택할 윤', e: '수' }, { c: '胤', m: '이을 윤', e: '토' }, { c: '尹', m: '다스릴 윤', e: '토' }],
+      '지': [{ c: '智', m: '지혜 지', e: '화' }, { c: '知', m: '알 지', e: '화' }, { c: '志', m: '뜻 지', e: '화' }, { c: '芝', m: '지초 지', e: '목' }],
+      '유': [{ c: '宥', m: '너그러울 유', e: '토' }, { c: '裕', m: '넉넉할 유', e: '금' }, { c: '柔', m: '부드러울 유', e: '목' }, { c: '有', m: '있을 유', e: '토' }],
+      '도': [{ c: '道', m: '길 도', e: '화' }, { c: '度', m: '법도 도', e: '금' }, { c: '都', m: '도읍 도', e: '화' }],
+      '현': [{ c: '賢', m: '어질 현', e: '목' }, { c: '炫', m: '빛날 현', e: '화' }, { c: '顯', m: '나타날 현', e: '화' }, { c: '鉉', m: '솥귀 현', e: '금' }],
+      '시': [{ c: '時', m: '때 시', e: '화' }, { c: '詩', m: '시 시', e: '금' }, { c: '始', m: '비로소 시', e: '금' }],
+      '우': [{ c: '宇', m: '집 우', e: '토' }, { c: '佑', m: '도울 우', e: '토' }, { c: '祐', m: '복 우', e: '토' }, { c: '友', m: '벗 우', e: '토' }],
+      '은': [{ c: '恩', m: '은혜 은', e: '토' }, { c: '銀', m: '은 은', e: '금' }, { c: '殷', m: '성할 은', e: '토' }],
+      '채': [{ c: '彩', m: '빛날 채', e: '금' }, { c: '采', m: '캘 채', e: '화' }, { c: '菜', m: '나물 채', e: '목' }],
+      '연': [{ c: '妍', m: '고울 연', e: '수' }, { c: '蓮', m: '연꽃 연', e: '목' }, { c: '淵', m: '못 연', e: '수' }, { c: '延', m: '늘일 연', e: '토' }],
+      '다': [{ c: '多', m: '많을 다', e: '화' }, { c: '茶', m: '차 다', e: '목' }],
+      '온': [{ c: '溫', m: '따뜻할 온', e: '수' }, { c: '穩', m: '평온할 온', e: '목' }],
+      '율': [{ c: '律', m: '법칙 율', e: '화' }, { c: '栗', m: '밤 율', e: '목' }],
+      '민': [{ c: '敏', m: '민첩할 민', e: '수' }, { c: '民', m: '백성 민', e: '수' }, { c: '旻', m: '하늘 민', e: '화' }],
+      '준': [{ c: '俊', m: '준걸 준', e: '화' }, { c: '峻', m: '높을 준', e: '토' }, { c: '準', m: '기준 준', e: '수' }, { c: '濬', m: '깊을 준', e: '수' }],
+      '예': [{ c: '藝', m: '재주 예', e: '목' }, { c: '禮', m: '예도 예', e: '화' }, { c: '睿', m: '슬기 예', e: '금' }],
+      '진': [{ c: '眞', m: '참 진', e: '금' }, { c: '珍', m: '보배 진', e: '화' }, { c: '振', m: '떨칠 진', e: '화' }, { c: '鎭', m: '누를 진', e: '금' }],
+      '수': [{ c: '秀', m: '빼어날 수', e: '목' }, { c: '洙', m: '물가 수', e: '수' }, { c: '壽', m: '목숨 수', e: '금' }, { c: '修', m: '닦을 수', e: '금' }],
+      '건': [{ c: '建', m: '세울 건', e: '목' }, { c: '健', m: '튼튼할 건', e: '목' }, { c: '乾', m: '하늘 건', e: '목' }],
+      '주': [{ c: '周', m: '두루 주', e: '금' }, { c: '珠', m: '구슬 주', e: '금' }, { c: '宙', m: '집 주', e: '금' }, { c: '朱', m: '붉을 주', e: '목' }],
+      '영': [{ c: '英', m: '꽃부리 영', e: '목' }, { c: '泳', m: '헤엄칠 영', e: '수' }, { c: '榮', m: '영화 영', e: '목' }, { c: '瑛', m: '옥빛 영', e: '토' }],
+      '미': [{ c: '美', m: '아름다울 미', e: '수' }, { c: '味', m: '맛 미', e: '수' }, { c: '彌', m: '두루 미', e: '수' }],
+      '정': [{ c: '正', m: '바를 정', e: '금' }, { c: '晶', m: '맑을 정', e: '화' }, { c: '貞', m: '곧을 정', e: '화' }, { c: '廷', m: '조정 정', e: '화' }],
+      '소': [{ c: '昭', m: '밝을 소', e: '화' }, { c: '素', m: '본디 소', e: '금' }, { c: '韶', m: '아름다울 소', e: '금' }],
+      '라': [{ c: '羅', m: '비단 라', e: '화' }, { c: '螺', m: '소라 라', e: '화' }],
+      '리': [{ c: '利', m: '이로울 리', e: '화' }, { c: '理', m: '다스릴 리', e: '화' }, { c: '莉', m: '말리꽃 리', e: '목' }],
+      '나': [{ c: '娜', m: '아름다울 나', e: '화' }, { c: '羅', m: '비단 나', e: '화' }],
+      '인': [{ c: '仁', m: '어질 인', e: '금' }, { c: '寅', m: '삼갈 인', e: '토' }, { c: '印', m: '도장 인', e: '수' }],
+      '원': [{ c: '元', m: '으뜸 원', e: '목' }, { c: '源', m: '근원 원', e: '수' }, { c: '媛', m: '미인 원', e: '화' }],
+      '빈': [{ c: '彬', m: '빛날 빈', e: '목' }, { c: '빈', m: '빛날 빈', e: '목' }, { c: '斌', m: '빛날 빈', e: '수' }, { c: '賓', m: '손님 빈', e: '수' }],
+      '훈': [{ c: '勳', m: '공 훈', e: '토' }, { c: '訓', m: '가르칠 훈', e: '수' }, { c: '薰', m: '향기 훈', e: '목' }],
+      '성': [{ c: '成', m: '이룰 성', e: '금' }, { c: '星', m: '별 성', e: '화' }, { c: '盛', m: '성할 성', e: '금' }, { c: '誠', m: '정성 성', e: '금' }],
+      '재': [{ c: '在', m: '있을 재', e: '토' }, { c: '宰', m: '재상 재', e: '금' }, { c: '載', m: '실을 재', e: '금' }, { c: '才', m: '재주 재', e: '금' }],
+      '호': [{ c: '浩', m: '넓을 호', e: '수' }, { c: '昊', m: '하늘 호', e: '화' }, { c: '皓', m: '흴 호', e: '목' }, { c: '湖', m: '호수 호', e: '수' }],
+      '태': [{ c: '泰', m: '클 태', e: '화' }, { c: '太', m: '클 태', e: '화' }, { c: '台', m: '별 태', e: '화' }],
+      '규': [{ c: '奎', m: '별 규', e: '토' }, { c: '圭', m: '홀 규', e: '토' }, { c: '揆', m: '헤아릴 규', e: '수' }],
+      '승': [{ c: '承', m: '이을 승', e: '금' }, { c: '勝', m: '이길 승', e: '금' }, { c: '昇', m: '오를 승', e: '화' }],
+      '해': [{ c: '海', m: '바다 해', e: '수' }, { c: '解', m: '풀 해', e: '목' }, { c: '亥', m: '돼지 해', e: '수' }],
+      '가': [{ c: '佳', m: '아름다울 가', e: '목' }, { c: '嘉', m: '아름다울 가', e: '목' }, { c: '歌', m: '노래 가', e: '목' }],
+      '담': [{ c: '淡', m: '맑을 담', e: '수' }, { c: '談', m: '말씀 담', e: '화' }],
+      '로': [{ c: '露', m: '이슬 로', e: '수' }, { c: '路', m: '길 로', e: '화' }, { c: '魯', m: '둔할 로', e: '화' }],
+      '루': [{ c: '樓', m: '다락 루', e: '목' }, { c: '淚', m: '물방울 루', e: '수' }],
+      '이': [{ c: '以', m: '써 이', e: '토' }, { c: '伊', m: '저 이', e: '토' }, { c: '理', m: '다스릴 이', e: '화' }],
+      '안': [{ c: '安', m: '편안할 안', e: '토' }, { c: '晏', m: '편안할 안', e: '화' }],
+      '결': [{ c: '潔', m: '깨끗할 결', e: '수' }, { c: '結', m: '맺을 결', e: '목' }],
+      '람': [{ c: '藍', m: '쪽빛 람', e: '목' }, { c: '嵐', m: '산기운 람', e: '토' }],
+      '보': [{ c: '寶', m: '보배 보', e: '화' }, { c: '甫', m: '클 보', e: '수' }],
+      '경': [{ c: '慶', m: '경사 경', e: '목' }, { c: '景', m: '볕 경', e: '목' }, { c: '敬', m: '공경 경', e: '목' }],
+      '기': [{ c: '基', m: '터 기', e: '토' }, { c: '起', m: '일어날 기', e: '목' }, { c: '紀', m: '벼리 기', e: '목' }],
+      '단': [{ c: '丹', m: '붉을 단', e: '화' }, { c: '端', m: '바를 단', e: '화' }],
+      '림': [{ c: '林', m: '수풀 림', e: '목' }, { c: '琳', m: '옥 림', e: '목' }],
+      '선': [{ c: '善', m: '착할 선', e: '금' }, { c: '宣', m: '베풀 선', e: '금' }, { c: '仙', m: '신선 선', e: '금' }],
+      '설': [{ c: '雪', m: '눈 설', e: '수' }, { c: '說', m: '말씀 설', e: '금' }],
+      '솔': [{ c: '率', m: '거느릴 솔', e: '금' }],
+      '송': [{ c: '松', m: '소나무 송', e: '목' }, { c: '頌', m: '기릴 송', e: '목' }],
+      '신': [{ c: '信', m: '믿을 신', e: '금' }, { c: '新', m: '새 신', e: '금' }, { c: '晨', m: '새벽 신', e: '금' }],
+      '영': [{ c: '英', m: '꽃부리 영', e: '목' }, { c: '泳', m: '헤엄칠 영', e: '수' }, { c: '榮', m: '영화 영', e: '목' }, { c: '瑛', m: '옥빛 영', e: '토' }],
+      '찬': [{ c: '燦', m: '빛날 찬', e: '화' }, { c: '贊', m: '도울 찬', e: '금' }, { c: '璨', m: '옥빛 찬', e: '금' }],
+      '청': [{ c: '淸', m: '맑을 청', e: '수' }, { c: '靑', m: '푸를 청', e: '금' }],
+      '한': [{ c: '翰', m: '글 한', e: '수' }, { c: '漢', m: '한수 한', e: '수' }, { c: '韓', m: '나라 한', e: '수' }],
+      '혁': [{ c: '赫', m: '빛날 혁', e: '화' }, { c: '奕', m: '클 혁', e: '목' }],
+      '혜': [{ c: '慧', m: '지혜 혜', e: '수' }, { c: '惠', m: '은혜 혜', e: '수' }],
+      '환': [{ c: '煥', m: '빛날 환', e: '화' }, { c: '桓', m: '굳셀 환', e: '목' }, { c: '歡', m: '기쁠 환', e: '수' }],
+      '효': [{ c: '孝', m: '효도 효', e: '수' }, { c: '曉', m: '새벽 효', e: '화' }],
+      '휘': [{ c: '輝', m: '빛날 휘', e: '화' }, { c: '徽', m: '아름다울 휘', e: '금' }],
+      '희': [{ c: '熙', m: '빛날 희', e: '수' }, { c: '喜', m: '기쁠 희', e: '수' }, { c: '希', m: '바랄 희', e: '수' }],
+    };
+
+    // 현재 직접 입력 중인 글자별 선택된 한자 인덱스 상태
+    let customHanjaSelections = [];
+    let currentCustomChars = [];
+
+    // 기본 샘플 추천 이름 데이터베이스
+    const NAME_DATABASE = [
+      { id: 'n1', first: '서아', hanja: '舒雅', style: 'warm', gender: 'girl', element: '목', meaning: '마음이 편안하고 맑으며 우아하게 자라길 바라는 이름이에요.', tag: '다정하고 따뜻한' },
+      { id: 'n2', first: '도윤', hanja: '道允', style: 'smart', gender: 'boy', element: '토', meaning: '바른 길을 걸으며 누구에게나 믿음을 주는 든든한 아이.', tag: '총명하고 반듯한' },
+      { id: 'n3', first: '하율', hanja: '夏律', style: 'modern', gender: 'all', element: '화', meaning: '여름 햇살처럼 밝고 조화로운 리듬으로 빛나는 이름이에요.', tag: '세련되고 현대적인' },
+      { id: 'n4', first: '이안', hanja: '以安', style: 'modern', gender: 'all', element: '수', meaning: '언제 어디서나 평안하고 지혜롭게 살아가길 소망해요.', tag: '세련되고 현대적인' },
+      { id: 'n5', first: '다온', hanja: '순우리말', style: 'pure', gender: 'all', element: '화', meaning: '좋은 일들이 다 오기를 바라는 포근하고 사랑스러운 이름이에요.', tag: '순우리말 느낌' },
+      { id: 'n6', first: '시우', hanja: '時宇', style: 'smart', gender: 'boy', element: '금', meaning: '때를 잘 만나 넓은 세상에서 빛나는 인재로 자라길 바라요.', tag: '총명하고 반듯한' },
+      { id: 'n7', first: '새봄', hanja: '순우리말', style: 'pure', gender: 'girl', element: '목', meaning: '새로 찾아온 봄처럼 설렘과 생기가 가득한 아기를 뜻해요.', tag: '순우리말 느낌' },
+      { id: 'n8', first: '윤서', hanja: '允書', style: 'warm', gender: 'girl', element: '수', meaning: '따뜻하고 맑은 지혜를 담아 사랑받는 사람이 되길 바라요.', tag: '다정하고 따뜻한' },
+      { id: 'n9', first: '은우', hanja: '恩宇', style: 'warm', gender: 'boy', element: '토', meaning: '은혜로운 마음으로 세상을 넓고 따뜻하게 품는 아이.', tag: '다정하고 따뜻한' },
+      { id: 'n10', first: '건우', hanja: '健宇', style: 'smart', gender: 'boy', element: '목', meaning: '푸른 나무처럼 건강하고 씩씩하게 넓은 세상을 품길 바라요.', tag: '총명하고 반듯한' },
+      { id: 'n11', first: '가온', hanja: '순우리말', style: 'pure', gender: 'all', element: '토', meaning: '세상의 중심이 되어 든든하고 바르게 살아가길 뜻해요.', tag: '순우리말 느낌' },
+      { id: 'n12', first: '서준', hanja: '瑞俊', style: 'smart', gender: 'boy', element: '금', meaning: '상서롭고 맑은 기품으로 반듯하게 자라길 바라는 이름이에요.', tag: '총명하고 반듯한' },
+      { id: 'n13', first: '채린', hanja: '彩琳', style: 'modern', gender: 'girl', element: '금', meaning: '영롱한 보석처럼 맑고 환하게 빛나는 매력을 담았어요.', tag: '세련되고 현대적인' },
+      { id: 'n14', first: '지호', hanja: '智浩', style: 'smart', gender: 'boy', element: '수', meaning: '넓은 호수처럼 깊은 지혜와 여유를 지닌 아이로 자라길 바라요.', tag: '총명하고 반듯한' },
+      { id: 'n15', first: '현서', hanja: '炫舒', style: 'modern', gender: 'all', element: '화', meaning: '따스한 빛을 머금고 편안하게 주변을 밝히는 이름이에요.', tag: '세련되고 현대적인' },
+      { id: 'n16', first: '유림', hanja: '柔琳', style: 'warm', gender: 'girl', element: '목', meaning: '부드러운 마음과 푸른 숲 같은 생기를 지닌 사랑스러운 이름.', tag: '다정하고 따뜻한' },
+      { id: 'n17', first: '예담', hanja: '藝淡', style: 'modern', gender: 'all', element: '수', meaning: '맑고 단정한 성품에 재주까지 어우러지길 소망하는 이름.', tag: '세련되고 현대적인' },
+      { id: 'n18', first: '우진', hanja: '佑鎭', style: 'smart', gender: 'boy', element: '토', meaning: '든든한 대지처럼 주변에 믿음과 도움을 주는 사람.', tag: '총명하고 반듯한' },
+      { id: 'n19', first: '아린', hanja: '雅琳', style: 'warm', gender: 'girl', element: '금', meaning: '맑고 고운 옥구슬처럼 어디서나 사랑받길 바라는 이름이에요.', tag: '다정하고 따뜻한' },
+    ];
+
+    // 앱 상태
+    let state = {
+      surname: '이',
+      gender: 'all',
+      dad: { name: '이주영', birth: '1989-07-29', time: 'jin', cal: 'solar' },
+      mom: { name: '이미정', birth: '1989-10-30', time: 'chuk', cal: 'solar' },
+      due: '2027-07-11',
+      likedIds: ['n1', 'n3'],
+      customNames: [],
+      candidates: [
+        { id: 'n1', first: '서아', hanja: '舒雅', element: '목', meaning: '마음이 편안하고 맑으며 우아하게 자라길 바라는 이름이에요.', votes: 5 },
+        { id: 'n3', first: '하율', hanja: '夏律', element: '화', meaning: '여름 햇살처럼 밝고 조화로운 리듬으로 빛나는 이름이에요.', votes: 4 },
+        { id: 'n5', first: '다온', hanja: '순우리말', element: '화', meaning: '좋은 일들이 다 오기를 바라는 포근하고 사랑스러운 이름이에요.', votes: 3 },
+      ],
+      comments: [
+        { id: 'c1', role: '외할머니', candidateName: '서아', emoji: '🥰', text: '부를 때마다 입안에서 사르르 녹는 예쁜 이름이네!', time: '방금 전' },
+        { id: 'c2', role: '이모', candidateName: '하율', emoji: '😍', text: '세련되면서도 뜻이 너무 좋아서 하율이 한 표!', time: '10분 전' },
+        { id: 'c3', role: '삼촌', candidateName: '다온', emoji: '🍀', text: '좋은 일만 가득 오라는 순우리말 뜻이 정말 따뜻해요.', time: '1시간 전' },
+      ]
+    };
+
+    const STYLE_LABELS = {
+      warm: '다정하고 따뜻한',
+      modern: '세련되고 현대적인',
+      pure: '순우리말 느낌',
+      smart: '총명하고 반듯한'
+    };
+
+    let currentTab = 'input';
+    let currentStyleFilter = 'all';
+    let currentElementFilter = 'all';
+    let likedOnly = false;
+    let lastAddedId = null;
+    let selectedEmoji = '😍';
+    let latestDeficientElement = '목';
+
+    // ==========================================
+    // 초기화 & localStorage
+    // ==========================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('저장된 상태를 불러오지 못했습니다:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('상태 저장 실패:', e);
+      }
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('dad-name').value = state.dad.name || '';
+      document.getElementById('dad-birth').value = state.dad.birth || '1989-07-29';
+      document.getElementById('dad-time').value = state.dad.time || 'jin';
+      document.getElementById('mom-name').value = state.mom.name || '';
+      document.getElementById('mom-birth').value = state.mom.birth || '1989-10-30';
+      document.getElementById('mom-time').value = state.mom.time || 'chuk';
+      document.getElementById('baby-surname').value = state.surname || '이';
+      document.getElementById('baby-due').value = state.due || '';
+      selectGender(state.gender || 'all', false);
+    }
+
+    function readInputsToState() {
+      state.dad.name = document.getElementById('dad-name').value.trim() || '아빠';
+      state.dad.birth = document.getElementById('dad-birth').value || '1989-07-29';
+      state.dad.time = document.getElementById('dad-time').value;
+      state.mom.name = document.getElementById('mom-name').value.trim() || '엄마';
+      state.mom.birth = document.getElementById('mom-birth').value || '1989-10-30';
+      state.mom.time = document.getElementById('mom-time').value;
+      state.surname = document.getElementById('baby-surname').value.trim() || '이';
+      state.due = document.getElementById('baby-due').value;
+      saveState();
+    }
+
+    // ==========================================
+    // 탭 네비게이션
+    // ==========================================
+    function switchTab(tabId) {
+      readInputsToState();
+      currentTab = tabId;
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all bg-peach text-white shadow-sm'
+          : 'nav-btn flex-1 sm:flex-none whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-cute transition-all text-cocoa-light hover:bg-[#FFF5EC]';
+      });
+
+      if (tabId === 'saju') renderSajuAnalysis();
+      if (tabId === 'recommend') renderRecommendations();
+      if (tabId === 'vote') renderVoteSection();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function analyzeAndGo() {
+      readInputsToState();
+      switchTab('saju');
+      showToast('엄마·아빠의 사주 오행을 분석했어요!', '🔮');
+    }
+
+    function selectGender(g, shouldSave = true) {
+      state.gender = g;
+      document.querySelectorAll('.gender-btn').forEach(btn => {
+        const active = btn.dataset.gender === g;
+        btn.className = active
+          ? 'gender-btn py-2.5 rounded-2xl border border-peach-dark bg-[#FFF0EB] text-peach-dark text-xs font-cute transition-all shadow-sm'
+          : 'gender-btn py-2.5 rounded-2xl border border-[#F0E4D8] bg-[#FFFDFB] text-cocoa-light text-xs font-cute transition-all hover:bg-[#FFF5EC]';
+      });
+      if (shouldSave) saveState();
+    }
+
+    // ==========================================
+    // 사주 간지 & 오행 근사 계산
+    // ==========================================
+    function calcGanji(birthStr, timeKey) {
+      const [y, m, d] = (birthStr || '1993-01-01').split('-').map(Number);
+      const yearIdx = (y - 4 + 600) % 60;
+      const stemY = yearIdx % 10;
+      const branchY = yearIdx % 12;
+
+      const monthIdx = (y * 12 + m + 3) % 60;
+      const stemM = monthIdx % 10;
+      const branchM = monthIdx % 12;
+
+      const daySeed = Math.floor((new Date(y, m - 1, d)).getTime() / 86400000);
+      const stemD = Math.abs(daySeed + 4) % 10;
+      const branchD = Math.abs(daySeed + 2) % 12;
+
+      const timeMap = { ja: 0, chuk: 1, in: 2, myo: 3, jin: 4, sa: 5, o: 6, mi: 7, sin: 8, yu: 9, sul: 10, hae: 11 };
+      const hasTime = timeKey && timeKey !== 'unknown' && timeMap[timeKey] !== undefined;
+      const branchT = hasTime ? timeMap[timeKey] : null;
+      const stemT = hasTime ? (stemD * 2 + branchT) % 10 : null;
+
+      const elements = [
+        STEM_ELEMENTS[stemY], BRANCH_ELEMENTS[branchY],
+        STEM_ELEMENTS[stemM], BRANCH_ELEMENTS[branchM],
+        STEM_ELEMENTS[stemD], BRANCH_ELEMENTS[branchD],
+      ];
+      if (hasTime) {
+        elements.push(STEM_ELEMENTS[stemT], BRANCH_ELEMENTS[branchT]);
+      }
+
+      return {
+        year: HEAVENLY_STEMS[stemY] + EARTHLY_BRANCHES[branchY],
+        month: HEAVENLY_STEMS[stemM] + EARTHLY_BRANCHES[branchM],
+        day: HEAVENLY_STEMS[stemD] + EARTHLY_BRANCHES[branchD],
+        time: hasTime ? HEAVENLY_STEMS[stemT] + EARTHLY_BRANCHES[branchT] : '미상',
+        animal: ZODIAC_ANIMALS[branchY],
+        elements,
+      };
+    }
+
+    function renderSajuAnalysis() {
+      const dadG = calcGanji(state.dad.birth, state.dad.time);
+      const momG = calcGanji(state.mom.birth, state.mom.time);
+
+      document.getElementById('saju-subtitle').textContent =
+        `${state.dad.name} 아빠와 ${state.mom.name} 엄마의 기운을 모아 ${state.surname}씨 아기에게 꼭 맞는 오행을 찾았어요.`;
+
+      document.getElementById('dad-ganji-card').innerHTML = buildGanjiCardHTML('👨🏻', `${state.dad.name} 아빠`, dadG, '#E0F2FE');
+      document.getElementById('mom-ganji-card').innerHTML = buildGanjiCardHTML('👩🏻', `${state.mom.name} 엄마`, momG, '#FFE4E1');
+
+      // 오행 집계
+      const counts = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
+      [...dadG.elements, ...momG.elements].forEach(el => { counts[el]++; });
+      const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+
+      const sorted = Object.entries(counts).sort((a, b) => a[1] - b[1]);
+      const deficientEl = sorted[0][0];
+      const strongEl = sorted[sorted.length - 1][0];
+      latestDeficientElement = deficientEl;
+
+      // 도넛 차트 그리기
+      const donutSvg = document.getElementById('saju-donut-svg');
+      const r = 15.91549430918954;
+      let offset = 0;
+      let svgHTML = `<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="#F6EFE8" stroke-width="6"></circle>`;
+      Object.keys(counts).forEach(el => {
+        const pct = (counts[el] / total) * 100;
+        if (pct > 0) {
+          svgHTML += `<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="${ELEMENT_META[el].color}" stroke-width="6"
+            stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="${-offset}" class="transition-all duration-700"></circle>`;
+          offset += pct;
+        }
+      });
+      // 가로 막대 그래프 (클릭 시 해당 오행 추천 이름으로 바로 이동)
+      const barsHTML = Object.keys(counts).map(el => {
+        const pct = Math.round((counts[el] / total) * 100);
+        const meta = ELEMENT_META[el];
+        const isDeficient = el === deficientEl;
+        return `
+          <div onclick="goToElementRecommend('${el}')" class="cursor-pointer rounded-2xl p-2 -mx-2 hover:bg-[#FFF8F2] transition group" title="클릭하면 ${meta.label} 추천 이름을 모아볼 수 있어요">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-cocoa flex items-center gap-1.5">
+                <span>${meta.emoji}</span> ${meta.label}
+                <span class="text-[11px] font-normal text-cocoa-light">· ${meta.desc}</span>
+                ${isDeficient ? '<span class="px-1.5 py-0.5 rounded-full bg-[#FFE4E1] text-peach-dark text-[10px] font-bold">보완 추천</span>' : ''}
+              </span>
+              <span class="font-cute text-cocoa flex items-center gap-1.5">
+                ${pct}% (${counts[el]})
+                <span class="text-[10px] font-sans text-peach-dark opacity-0 group-hover:opacity-100 transition">이름 보기 →</span>
+              </span>
+            </div>
+            <div class="w-full h-3.5 bg-[#F6EFE8] rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-700" style="width:${pct}%; background-color:${meta.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('saju-bars-container').innerHTML = barsHTML;
+
+      // 해설 문구 & 키워드 뱃지 (클릭 시 보완 오행 이름 추천으로 이동)
+      const defMeta = ELEMENT_META[deficientEl];
+      const strMeta = ELEMENT_META[strongEl];
+      document.getElementById('saju-interpretation').innerHTML =
+        `두 분의 사주에서는 <strong class="text-cocoa">${strMeta.emoji} ${strMeta.label}</strong>의 기운이 든든하게 자리 잡고 있어요.
+        여기에 조금 부족한 <strong class="text-peach-dark">${defMeta.emoji} ${defMeta.label}</strong>의 기운을 아기 이름으로 살짝 채워주면,
+        온 가족의 에너지가 동그랗고 따뜻하게 균형을 이룬답니다!`;
+
+      document.getElementById('saju-keyword-badges').innerHTML = defMeta.keywords.map(k => `
+        <button type="button" onclick="goToElementRecommend('${deficientEl}')" class="btn-bouncy px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm border border-white hover:brightness-95" style="background-color:${defMeta.bg}; color:#5C4B43;">
+          ${defMeta.emoji} ${k}
+        </button>
+      `).join('');
+    }
+
+    function buildGanjiCardHTML(icon, title, g, bgHex) {
+      const pill = (label, val) => `
+        <div class="flex flex-col items-center bg-[#FFFDFB] border border-[#F3E5D8] rounded-2xl py-2 px-1">
+          <span class="text-[10px] text-cocoa-light mb-0.5">${label}</span>
+          <span class="font-cute text-base text-cocoa">${val}</span>
+        </div>`;
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg" style="background:${bgHex}">${icon}</div>
+            <span class="font-cute text-base text-cocoa">${title}</span>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[#FFF5EC] text-cocoa-light font-medium">${g.animal}띠</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          ${pill('연주', g.year)}
+          ${pill('월주', g.month)}
+          ${pill('일주', g.day)}
+          ${pill('시주', g.time)}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 3. 맞춤 이름 추천
+    // ==========================================
+    function getAllNames() {
+      const customList = Array.isArray(state.customNames) ? state.customNames : [];
+      return [...NAME_DATABASE, ...customList];
+    }
+
+    function setStyleFilter(f) {
+      currentStyleFilter = f;
+      renderRecommendations();
+    }
+
+    function setElementFilter(el) {
+      currentElementFilter = el;
+      renderRecommendations();
+    }
+
+    function goToElementRecommend(el) {
+      currentElementFilter = el;
+      currentStyleFilter = 'all';
+      likedOnly = false;
+      switchTab('recommend');
+      const meta = ELEMENT_META[el];
+      if (meta) {
+        showToast(`${meta.emoji} ${meta.label} 기운의 추천 이름을 모아왔어요!`, meta.emoji);
+      }
+    }
+
+    function toggleLikedOnly() {
+      likedOnly = !likedOnly;
+      renderRecommendations();
+    }
+
+    function buildRecommendCardHTML(item, inVote) {
+      const fullName = state.surname + item.first;
+      const meta = ELEMENT_META[item.element] || ELEMENT_META['목'];
+      const isLiked = state.likedIds.includes(item.id);
+      const isRecommendedEl = item.element === latestDeficientElement;
+      const isHighlighted = lastAddedId && item.id === lastAddedId;
+
+      return `
+        <div id="name-card-${item.id}" class="bg-white rounded-3xl p-5 border ${inVote ? 'border-[#B7E4C7]' : 'border-[#F3E5D8]'} ${isHighlighted ? 'newly-added-highlight' : ''} shadow-card flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background:${meta.bg}; color:#5C4B43;">
+                  ${meta.emoji} ${meta.label} 기운
+                </span>
+                ${isRecommendedEl ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF0EB] text-peach-dark">사주 추천</span>' : ''}
+                ${item.isCustom ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3ECFB] text-[#8B5CF6] border border-[#D8B4E2]">직접 추가</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.isCustom ? `
+                  <button onclick="deleteCustomName('${item.id}')" title="직접 추가한 이름 삭제" class="w-8 h-8 rounded-full flex items-center justify-center border border-[#FBE4E0] bg-[#FFF5F5] text-peach-dark hover:bg-[#FFE4E1] transition text-xs">
+                    ✕
+                  </button>` : ''}
+                <button onclick="toggleLike('${item.id}')" class="w-9 h-9 rounded-full flex items-center justify-center border border-[#F3E5D8] bg-[#FFFDFB] hover:scale-110 transition">
+                  <span class="text-lg">${isLiked ? '❤️' : '🤍'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-baseline gap-2 mb-1.5">
+              <h4 class="font-cute text-2xl text-cocoa">${fullName}</h4>
+              <span class="text-xs text-cocoa-light font-medium">${item.hanja}</span>
+            </div>
+            <p class="text-xs text-cocoa-light leading-relaxed mb-4">${item.meaning}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#F6EFE8]">
+            <span class="text-[11px] font-medium text-cocoa-light">#${item.tag || STYLE_LABELS[item.style] || '추천'}</span>
+            ${inVote ? `
+              <button onclick="toggleCandidate('${item.id}')" class="btn-bouncy px-3.5 py-1.5 rounded-full bg-[#E8F8EE] text-[#2D6A4F] border border-[#B7E4C7] text-xs font-cute hover:bg-[#D8F3DC]">
+                ✓ 투표함에 담김 (빼기)
+              </button>
+            ` : `
+              <button onclick="toggleCandidate('${item.id}')" class="btn-bouncy px-3.5 py-1.5 rounded-full bg-[#FFF0EB] text-peach-dark border border-[#FFB5A7] text-xs font-cute hover:bg-peach hover:text-white">
+                + 투표함에 담기
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecommendations() {
+      // 필터 버튼 스타일 업데이트
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === currentStyleFilter;
+        btn.className = active
+          ? 'filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border border-peach-dark bg-peach text-white shadow-sm transition-all'
+          : 'filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border border-[#F0E4D8] bg-white text-cocoa-light hover:bg-[#FFF5EC] transition-all';
+      });
+
+      const likedBtn = document.getElementById('liked-only-btn');
+      if (likedBtn) {
+        likedBtn.className = likedOnly
+          ? 'whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border border-peach-dark bg-[#FFF0EB] text-peach-dark shadow-sm transition-all'
+          : 'whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-cute border border-[#F0E4D8] bg-white text-cocoa-light hover:bg-[#FFF5EC] transition-all';
+      }
+
+      // 오행 필터 바 렌더링
+      const elFilterBar = document.getElementById('element-filter-bar');
+      const elHint = document.getElementById('element-filter-hint');
+      if (elHint && ELEMENT_META[latestDeficientElement]) {
+        const defMeta = ELEMENT_META[latestDeficientElement];
+        elHint.textContent = `사주 보완 추천: ${defMeta.emoji} ${defMeta.label}`;
+      }
+      if (elFilterBar) {
+        const elButtons = [
+          { key: 'all', label: '전체 오행', emoji: '✨', color: '#FFB5A7', bg: '#FFF0EB' },
+          ...Object.keys(ELEMENT_META).map(k => ({
+            key: k,
+            label: ELEMENT_META[k].label,
+            emoji: ELEMENT_META[k].emoji,
+            color: ELEMENT_META[k].color,
+            bg: ELEMENT_META[k].bg,
+            isDeficient: k === latestDeficientElement
+          }))
+        ];
+        elFilterBar.innerHTML = elButtons.map(b => {
+          const active = currentElementFilter === b.key;
+          return `
+            <button type="button" onclick="setElementFilter('${b.key}')"
+              class="btn-bouncy whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-cute border transition-all ${
+                active ? 'shadow-sm text-white border-transparent' : 'bg-white text-cocoa border-[#F0E4D8] hover:bg-[#FFF8F2]'
+              }"
+              style="${active ? `background-color:${b.key === 'all' ? '#F28482' : b.color};` : ''}">
+              <span>${b.emoji}</span>
+              <span>${b.label}</span>
+              ${b.isDeficient ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-sans font-bold ${active ? 'bg-white/25 text-white' : 'bg-[#FFE4E1] text-peach-dark'}">보완 추천</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const allNames = getAllNames();
+      const filtered = allNames.filter(item => {
+        const matchStyle = currentStyleFilter === 'all' || item.style === currentStyleFilter;
+        const matchElement = currentElementFilter === 'all' || item.element === currentElementFilter;
+        const matchGender = state.gender === 'all' || item.gender === 'all' || item.gender === state.gender || item.isCustom;
+        const matchLiked = !likedOnly || state.likedIds.includes(item.id);
+        return matchStyle && matchElement && matchGender && matchLiked;
+      });
+
+      const candidateIds = new Set(state.candidates.map(c => c.id));
+      const inVoteItems = filtered.filter(item => candidateIds.has(item.id));
+      const notInVoteItems = filtered.filter(item => !candidateIds.has(item.id));
+
+      const inVoteBadge = document.getElementById('in-vote-count-badge');
+      const notInVoteBadge = document.getElementById('not-in-vote-count-badge');
+      if (inVoteBadge) inVoteBadge.textContent = inVoteItems.length;
+      if (notInVoteBadge) notInVoteBadge.textContent = notInVoteItems.length;
+
+      const inVoteGrid = document.getElementById('in-vote-grid');
+      if (inVoteGrid) {
+        inVoteGrid.innerHTML = inVoteItems.length > 0
+          ? inVoteItems.map(item => buildRecommendCardHTML(item, true)).join('')
+          : `<div class="col-span-full text-center py-8 text-sm text-cocoa-light bg-white/60 rounded-2xl border border-dashed border-[#B7E4C7]">아직 투표함에 담긴 이름이 없어요. 아래에서 마음에 드는 이름을 담아보세요! 💌</div>`;
+      }
+
+      const notInVoteGrid = document.getElementById('not-in-vote-grid');
+      if (notInVoteGrid) {
+        notInVoteGrid.innerHTML = notInVoteItems.length > 0
+          ? notInVoteItems.map(item => buildRecommendCardHTML(item, false)).join('')
+          : `<div class="col-span-full text-center py-8 text-sm text-cocoa-light bg-white/60 rounded-2xl border border-dashed border-[#F0E4D8]">조건에 맞는 미포함 이름이 없어요. 다른 느낌 필터를 눌러보세요! ✨</div>`;
+      }
+    }
+
+    function toggleLike(id) {
+      if (state.likedIds.includes(id)) {
+        state.likedIds = state.likedIds.filter(x => x !== id);
+      } else {
+        state.likedIds.push(id);
+        showToast('하트 찜 목록에 담았어요!', '❤️');
+      }
+      saveState();
+      renderRecommendations();
+    }
+
+    function toggleCandidate(id) {
+      const existsIdx = state.candidates.findIndex(c => c.id === id);
+      if (existsIdx >= 0) {
+        const removed = state.candidates[existsIdx];
+        state.candidates.splice(existsIdx, 1);
+        showToast(`'${state.surname}${removed.first}' 이름을 투표함에서 뺐어요.`, '📤');
+      } else {
+        const item = getAllNames().find(n => n.id === id);
+        if (!item) return;
+        state.candidates.push({
+          id: item.id,
+          first: item.first,
+          hanja: item.hanja,
+          element: item.element,
+          meaning: item.meaning,
+          votes: 0
+        });
+        showToast(`'${state.surname}${item.first}' 이름을 투표함에 담았어요!`, '🗳️');
+      }
+      saveState();
+      updateVoteBadge();
+      renderRecommendations();
+    }
+
+    function onCustomFirstInput(val) {
+      const cleaned = (val || '').trim();
+      const box = document.getElementById('hanja-auto-box');
+      if (!box) return;
+
+      const chars = Array.from(cleaned);
+      if (chars.length === 0) {
+        box.classList.add('hidden');
+        currentCustomChars = [];
+        customHanjaSelections = [];
+        return;
+      }
+
+      currentCustomChars = chars;
+      // 글자 수가 바뀌면 기본값(0번 인덱스)으로 유지/보정
+      customHanjaSelections = chars.map((_, idx) =>
+        customHanjaSelections[idx] !== undefined ? customHanjaSelections[idx] : 0
+      );
+
+      box.classList.remove('hidden');
+      renderHanjaAutoBox();
+    }
+
+    function selectHanjaOption(charIdx, optionIdx) {
+      customHanjaSelections[charIdx] = optionIdx;
+      renderHanjaAutoBox();
+    }
+
+    function shuffleHanjaCombo() {
+      if (!currentCustomChars.length) return;
+      let changed = false;
+      currentCustomChars.forEach((ch, idx) => {
+        const list = HANJA_DICT[ch];
+        if (list && list.length > 1) {
+          customHanjaSelections[idx] = (customHanjaSelections[idx] + 1) % list.length;
+          changed = true;
+        }
+      });
+      renderHanjaAutoBox();
+      if (changed) {
+        showToast('다른 좋은 한자 조합으로 바꿨어요!', '🔄');
+      }
+    }
+
+    function renderHanjaAutoBox() {
+      const rowsEl = document.getElementById('hanja-syllable-rows');
+      const previewEl = document.getElementById('hanja-preview-text');
+      const hanjaInput = document.getElementById('custom-hanja');
+      const elSelect = document.getElementById('custom-element');
+      if (!rowsEl || !previewEl) return;
+
+      const combinedChars = [];
+      const previewParts = [];
+      const elementCounts = {};
+
+      rowsEl.innerHTML = currentCustomChars.map((ch, charIdx) => {
+        const options = HANJA_DICT[ch];
+        if (!options || options.length === 0) {
+          combinedChars.push(ch);
+          previewParts.push(`${ch}(직접 입력)`);
+          return `
+            <div class="flex flex-wrap items-center gap-2 bg-white/80 rounded-xl px-3 py-2 border border-dashed border-[#D8B4E2]">
+              <span class="w-7 h-7 rounded-lg bg-[#FFF3CD] text-cocoa font-cute text-sm flex items-center justify-center shrink-0">${ch}</span>
+              <span class="text-xs text-cocoa-light">사전에 없는 글자예요. 위 한자 칸에 직접 입력할 수 있어요 😊</span>
+            </div>
+          `;
+        }
+
+        const safeIdx = customHanjaSelections[charIdx] < options.length ? customHanjaSelections[charIdx] : 0;
+        const selected = options[safeIdx];
+        combinedChars.push(selected.c);
+        previewParts.push(`${selected.c}(${selected.m})`);
+        elementCounts[selected.e] = (elementCounts[selected.e] || 0) + 1;
+
+        const chipsHTML = options.map((opt, optIdx) => {
+          const isSelected = optIdx === safeIdx;
+          const isDeficient = opt.e === latestDeficientElement;
+          return `
+            <button type="button" onclick="selectHanjaOption(${charIdx}, ${optIdx})"
+              class="btn-bouncy inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs border transition-all ${
+                isSelected
+                  ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-sm'
+                  : 'bg-white text-cocoa border-[#E9D5FF] hover:bg-[#F3ECFB]'
+              }">
+              <span class="font-bold text-sm leading-none">${opt.c}</span>
+              <span class="${isSelected ? 'text-white/90' : 'text-cocoa-light'}">${opt.m}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-[#FFF5EC] text-cocoa-light'}">${opt.e}</span>
+              ${isDeficient ? `<span class="text-[10px] font-bold ${isSelected ? 'text-[#FFE5B4]' : 'text-peach-dark'}" title="부모님 사주 부족한 오행 보완">✨보완</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-[#F3ECFB] text-[#7C3AED] font-cute text-sm flex items-center justify-center shrink-0">${ch}</span>
+            <div class="flex flex-wrap gap-1.5">${chipsHTML}</div>
+          </div>
+        `;
+      }).join('');
+
+      const finalHanja = combinedChars.join('');
+      previewEl.textContent = `${previewParts.join(' + ')} = ${finalHanja}`;
+      if (hanjaInput && currentCustomChars.some(ch => HANJA_DICT[ch])) {
+        hanjaInput.value = finalHanja;
+      }
+
+      // 선택된 한자의 오행 중 부족한 오행이 있으면 우선 반영, 아니면 최다 오행 반영
+      if (elSelect && Object.keys(elementCounts).length > 0) {
+        if (elementCounts[latestDeficientElement]) {
+          elSelect.value = latestDeficientElement;
+        } else {
+          const topEl = Object.entries(elementCounts).sort((a, b) => b[1] - a[1])[0][0];
+          elSelect.value = topEl;
+        }
+      }
+    }
+
+    function addCustomName(e) {
+      e.preventDefault();
+      const first = document.getElementById('custom-first').value.trim();
+      const hanja = document.getElementById('custom-hanja').value.trim() || '직접 입력';
+      const style = document.getElementById('custom-style').value || 'warm';
+      const element = document.getElementById('custom-element').value || latestDeficientElement || '목';
+      const meaning = document.getElementById('custom-meaning').value.trim();
+      if (!first) return;
+
+      if (getAllNames().some(n => n.first === first)) {
+        showToast('이미 목록에 있는 이름이에요!', '😊');
+        return;
+      }
+
+      const newId = 'custom_' + Date.now();
+      const newItem = {
+        id: newId,
+        first,
+        hanja,
+        style,
+        gender: 'all',
+        element,
+        meaning,
+        tag: STYLE_LABELS[style] || '다정하고 따뜻한',
+        isCustom: true
+      };
+
+      if (!Array.isArray(state.customNames)) state.customNames = [];
+      state.customNames.unshift(newItem);
+
+      // 방금 추가한 이름이 항상 보이도록 필터 초기화
+      currentStyleFilter = 'all';
+      likedOnly = false;
+      lastAddedId = newId;
+
+      saveState();
+      updateVoteBadge();
+      document.getElementById('custom-name-form').reset();
+      currentCustomChars = [];
+      customHanjaSelections = [];
+      const hanjaBox = document.getElementById('hanja-auto-box');
+      if (hanjaBox) hanjaBox.classList.add('hidden');
+      renderRecommendations();
+      showToast(`'${state.surname}${first}' 이름을 목록에 추가했어요!`, '✨');
+
+      // 추가된 카드로 부드럽게 스크롤 이동 후 강조 해제
+      setTimeout(() => {
+        const cardEl = document.getElementById(`name-card-${newId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 80);
+      setTimeout(() => {
+        lastAddedId = null;
+      }, 1900);
+    }
+
+    function deleteCustomName(id) {
+      const target = (state.customNames || []).find(n => n.id === id);
+      if (!target) return;
+      state.customNames = state.customNames.filter(n => n.id !== id);
+      state.likedIds = state.likedIds.filter(x => x !== id);
+      state.candidates = state.candidates.filter(c => c.id !== id && c.first !== target.first);
+      saveState();
+      updateVoteBadge();
+      renderRecommendations();
+      showToast(`'${state.surname}${target.first}' 이름을 삭제했어요.`, '🗑️');
+    }
+
+    // ==========================================
+    // 4. 투표함 & 실시간 반응 보기
+    // ==========================================
+    function updateVoteBadge() {
+      const el = document.getElementById('vote-badge-count');
+      if (el) el.textContent = state.candidates.length;
+    }
+
+    function selectEmoji(emoji) {
+      selectedEmoji = emoji;
+      document.querySelectorAll('.emoji-btn').forEach(btn => {
+        const active = btn.dataset.emoji === emoji;
+        btn.className = active
+          ? 'emoji-btn py-2 rounded-2xl border-2 border-peach-dark bg-[#FFF0EB] text-xl transition-all scale-105 shadow-sm'
+          : 'emoji-btn py-2 rounded-2xl border border-[#F0E4D8] bg-white text-xl transition-all hover:bg-[#FFF5EC]';
+      });
+    }
+
+    function renderVoteSection() {
+      const sorted = [...state.candidates].sort((a, b) => b.votes - a.votes);
+      const totalVotes = sorted.reduce((sum, c) => sum + c.votes, 0);
+      document.getElementById('total-votes-num').textContent = `${totalVotes}표`;
+
+      // 도넛 차트
+      const svg = document.getElementById('vote-donut-svg');
+      const r = 15.91549430918954;
+      let offset = 0;
+      let svgHTML = `<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="#F6EFE8" stroke-width="6"></circle>`;
+      if (totalVotes > 0) {
+        sorted.forEach((c, idx) => {
+          const pct = (c.votes / totalVotes) * 100;
+          const color = VOTE_COLORS[idx % VOTE_COLORS.length];
+          svgHTML += `<circle cx="21" cy="21" r="${r}" fill="transparent" stroke="${color}" stroke-width="6"
+            stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="${-offset}" class="transition-all duration-700"></circle>`;
+          offset += pct;
+        });
+      }
+      svg.innerHTML = svgHTML;
+
+      // 가로 프로그레스 바 리스트
+      const maxVotes = sorted[0]?.votes || 0;
+      const listHTML = sorted.map((c, idx) => {
+        const pct = totalVotes > 0 ? Math.round((c.votes / totalVotes) * 100) : 0;
+        const color = VOTE_COLORS[idx % VOTE_COLORS.length];
+        const isFirst = idx === 0 && c.votes > 0 && c.votes === maxVotes;
+        return `
+          <div class="bg-[#FFFDFB] rounded-2xl p-3 border border-[#F3E5D8]">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                ${isFirst ? '<span class="crown-bounce text-lg">👑</span>' : `<span class="w-5 h-5 rounded-full bg-[#F6EFE8] text-cocoa-light text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>`}
+                <span class="font-cute text-lg text-cocoa">${state.surname}${c.first}</span>
+                <span class="text-xs text-cocoa-light">${c.hanja}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-cute text-sm text-cocoa">${c.votes}표 (${pct}%)</span>
+                <button onclick="quickVote('${c.id}')" class="btn-bouncy px-2.5 py-1 rounded-full bg-[#FFF0EB] text-peach-dark text-[11px] font-cute border border-[#FFB5A7] hover:bg-peach hover:text-white">
+                  +1 투표
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-[#F6EFE8] rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('vote-progress-list').innerHTML = listHTML || '<p class="text-sm text-cocoa-light text-center py-4">투표함에 담긴 이름이 아직 없어요.</p>';
+
+      // 셀렉트 박스 채우기
+      const select = document.getElementById('vote-candidate-select');
+      select.innerHTML = state.candidates.map(c => `<option value="${c.id}">${state.surname}${c.first} (${c.hanja})</option>`).join('');
+
+      // 응원 댓글 목록
+      document.getElementById('comment-count-badge').textContent = `${state.comments.length}개`;
+      const feedHTML = state.comments.map(cm => `
+        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFFBF6] border border-[#F3E5D8]">
+          <div class="w-10 h-10 shrink-0 rounded-2xl bg-white border border-[#F0E4D8] flex items-center justify-center text-xl shadow-sm">
+            ${cm.emoji}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="font-cute text-sm text-cocoa">${cm.role}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#FFE5B4]/60 text-cocoa text-[10px] font-bold">→ ${state.surname}${cm.candidateName}</span>
+              </div>
+              <span class="text-[10px] text-cocoa-light">${cm.time}</span>
+            </div>
+            <p class="text-sm text-cocoa leading-snug break-words">${cm.text}</p>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('comments-feed').innerHTML = feedHTML || '<p class="text-sm text-cocoa-light text-center py-6">첫 번째 응원 메시지를 남겨보세요!</p>';
+
+      selectEmoji(selectedEmoji);
+    }
+
+    function quickVote(id) {
+      const target = state.candidates.find(c => c.id === id);
+      if (!target) return;
+      target.votes += 1;
+      saveState();
+      renderVoteSection();
+      showToast(`'${state.surname}${target.first}'에 소중한 한 표가 더해졌어요!`, '💖');
+    }
+
+    function submitVote(e) {
+      e.preventDefault();
+      const id = document.getElementById('vote-candidate-select').value;
+      const role = document.getElementById('vote-role').value;
+      const text = document.getElementById('vote-comment').value.trim() || `${role}도 이 이름이 정말 마음에 들어요!`;
+
+      const target = state.candidates.find(c => c.id === id);
+      if (!target) return;
+
+      target.votes += 1;
+      state.comments.unshift({
+        id: 'c_' + Date.now(),
+        role,
+        candidateName: target.first,
+        emoji: selectedEmoji,
+        text,
+        time: '방금 전'
+      });
+
+      document.getElementById('vote-comment').value = '';
+      saveState();
+      renderVoteSection();
+      showToast(`${role}님의 투표와 응원 메시지가 등록되었어요!`, selectedEmoji);
+    }
+
+    function copyVoteLink() {
+      const text = `[아기별 작명소] 우리 ${state.surname}씨 아기 이름 투표에 참여해 주세요! ${window.location.href}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('투표 링크가 복사되었어요! 가족 단톡방에 공유해 보세요.', '🔗');
+      } catch (err) {
+        showToast('복사에 실패했어요. 주소창 링크를 직접 복사해 주세요.', '😅');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 토스트 유틸
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    // 시작
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncInputsFromState();
+      updateVoteBadge();
+      switchTab('input');
+    });
+  </script>
+</body>
+</html>
