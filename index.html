@@ -594,9 +594,69 @@ x
           </h2>
           <p class="text-xs sm:text-sm text-cocoa-light">사랑하는 사람들의 투표와 따뜻한 응원 한마디를 한눈에 모아봐요.</p>
         </div>
-        <button onclick="copyVoteLink()" class="btn-bouncy self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-peach text-peach-dark font-cute text-sm shadow-sm hover:bg-[#FFF0EB]">
-          <span>🔗</span> 투표 링크 복사하기
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button id="admin-toggle-btn" onclick="handleAdminToggle()" class="btn-bouncy inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#D8B4E2] text-[#7C3AED] font-cute text-sm shadow-sm hover:bg-[#F3ECFB]">
+            <span>🔐</span> 관리자 모드
+          </button>
+          <button onclick="copyVoteLink()" class="btn-bouncy inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-peach text-peach-dark font-cute text-sm shadow-sm hover:bg-[#FFF0EB]">
+            <span>🔗</span> 투표 링크 복사하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 관리자 전용 컨트롤 패널 (인증 후 표시) -->
+      <div id="admin-panel" class="hidden mb-6 bg-gradient-to-r from-[#F3ECFB] via-[#FFFDFB] to-[#FFF5F0] rounded-3xl p-4 sm:p-5 border-2 border-[#D8B4E2] shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-white border border-[#D8B4E2] flex items-center justify-center text-lg shadow-sm">🛠️</span>
+            <div>
+              <h3 class="font-cute text-base sm:text-lg text-cocoa flex items-center gap-1.5">
+                관리자 모드 활성화됨
+                <span class="px-2 py-0.5 rounded-full bg-[#7C3AED] text-white text-[10px] font-sans font-bold">ADMIN</span>
+              </h3>
+              <p class="text-[11px] text-cocoa-light">아래 각 이름의 투표수를 자유롭게 조절하거나 전체 초기화할 수 있어요.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="requestAdminConfirm('resetVotes')" class="btn-bouncy px-3.5 py-2 rounded-full bg-[#FFF0EB] text-peach-dark border border-[#FFB5A7] text-xs font-cute hover:bg-peach hover:text-white">
+              🔄 전체 투표수 초기화
+            </button>
+            <button type="button" onclick="requestAdminConfirm('resetComments')" class="btn-bouncy px-3.5 py-2 rounded-full bg-white text-cocoa-light border border-[#F0E4D8] text-xs font-cute hover:bg-[#FFF5EC]">
+              🧹 댓글 전체 삭제
+            </button>
+            <button type="button" onclick="togglePasswordChangeForm()" class="btn-bouncy px-3.5 py-2 rounded-full bg-white text-[#7C3AED] border border-[#D8B4E2] text-xs font-cute hover:bg-[#F3ECFB]">
+              🔑 비밀번호 변경
+            </button>
+            <button type="button" onclick="lockAdminMode()" class="btn-bouncy px-3.5 py-2 rounded-full bg-cocoa text-white text-xs font-cute hover:brightness-110">
+              🔒 잠그기
+            </button>
+          </div>
+        </div>
+
+        <!-- 인라인 초기화 확인 바 (confirm() 대신 사용) -->
+        <div id="admin-confirm-bar" class="hidden mt-3.5 pt-3.5 border-t border-[#E9D5FF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white/80 rounded-2xl px-4 py-3">
+          <p id="admin-confirm-text" class="text-xs sm:text-sm font-semibold text-cocoa"></p>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="executeAdminConfirm()" class="btn-bouncy px-3.5 py-1.5 rounded-full bg-peach-dark text-white text-xs font-cute shadow-sm hover:brightness-105">
+              네, 진행할게요
+            </button>
+            <button type="button" onclick="cancelAdminConfirm()" class="btn-bouncy px-3.5 py-1.5 rounded-full bg-[#F6EFE8] text-cocoa-light text-xs font-cute hover:bg-[#EFE5D8]">
+              취소
+            </button>
+          </div>
+        </div>
+
+        <!-- 인라인 비밀번호 변경 폼 -->
+        <form id="admin-pw-form" onsubmit="saveNewAdminPassword(event)" class="hidden mt-3.5 pt-3.5 border-t border-[#E9D5FF] flex flex-wrap items-center gap-2">
+          <input id="admin-new-pw" type="password" inputmode="numeric" minlength="4" maxlength="12" required placeholder="새 비밀번호 (4자리 이상)"
+            class="flex-1 min-w-[160px] px-3.5 py-2 rounded-2xl border border-[#D8B4E2] bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <button type="submit" class="btn-bouncy px-4 py-2 rounded-2xl bg-lavender-dark text-white text-xs font-cute shadow-sm hover:brightness-105">
+            비밀번호 저장
+          </button>
+          <button type="button" onclick="togglePasswordChangeForm(false)" class="btn-bouncy px-3.5 py-2 rounded-2xl bg-white border border-[#F0E4D8] text-cocoa-light text-xs font-cute">
+            취소
+          </button>
+        </form>
       </div>
 
       <!-- 실시간 득표 현황 요약 (도넛 차트 + 순위 막대) -->
@@ -675,6 +735,37 @@ x
     </section>
 
   </main>
+
+  <!-- 관리자 비밀번호 입력 모달 -->
+  <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#5C4B43]/45 backdrop-blur-sm p-4">
+    <div onclick="event.stopPropagation()" class="bg-[#FFFDFB] rounded-3xl max-w-sm w-full p-6 border-2 border-[#E9D5FF] shadow-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-2xl bg-[#F3ECFB] flex items-center justify-center text-lg">🔐</span>
+          <h3 class="font-cute text-xl text-cocoa">관리자 모드 인증</h3>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-[#F6EFE8] text-cocoa-light hover:bg-[#EFE5D8] text-xs font-bold flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-cocoa-light leading-relaxed mb-4">
+        투표수 조절 및 초기화를 위해 관리자 비밀번호를 입력해 주세요.
+      </p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+        <div>
+          <input id="admin-pw-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력" required
+            class="w-full px-4 py-3 rounded-2xl border border-[#D8B4E2] bg-white text-center text-base tracking-widest font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-lavender" />
+          <p id="admin-pw-error" class="hidden mt-1.5 text-xs text-peach-dark font-semibold text-center">비밀번호가 일치하지 않아요. 다시 확인해 주세요!</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeAdminModal()" class="btn-bouncy py-2.5 rounded-2xl bg-[#F6EFE8] text-cocoa-light font-cute text-sm hover:bg-[#EFE5D8]">
+            취소
+          </button>
+          <button type="submit" class="btn-bouncy py-2.5 rounded-2xl bg-gradient-to-r from-[#D8B4E2] to-[#B388EB] text-white font-cute text-sm shadow-sm hover:brightness-105">
+            잠금 해제 🔓
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-full bg-[#5C4B43] text-white text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
@@ -811,6 +902,7 @@ x
       dad: { name: '이주영', birth: '1989-07-29', time: 'jin', cal: 'solar' },
       mom: { name: '이미정', birth: '1989-10-30', time: 'chuk', cal: 'solar' },
       due: '2027-07-11',
+      adminPassword: '0711',
       likedIds: ['n1', 'n3'],
       customNames: [],
       candidates: [
@@ -839,6 +931,8 @@ x
     let lastAddedId = null;
     let selectedEmoji = '😍';
     let latestDeficientElement = '목';
+    let isAdminMode = false;
+    let pendingAdminAction = null;
 
     // ==========================================
     // 초기화 & localStorage
@@ -849,6 +943,9 @@ x
         if (saved) {
           const parsed = JSON.parse(saved);
           state = { ...state, ...parsed };
+        }
+        if (!state.adminPassword) {
+          state.adminPassword = '0711';
         }
       } catch (e) {
         console.warn('저장된 상태를 불러오지 못했습니다:', e);
@@ -1477,6 +1574,19 @@ x
     }
 
     function renderVoteSection() {
+      // 관리자 모드 UI 상태 동기화
+      const adminBtn = document.getElementById('admin-toggle-btn');
+      const adminPanel = document.getElementById('admin-panel');
+      if (adminBtn) {
+        adminBtn.className = isAdminMode
+          ? 'btn-bouncy inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#7C3AED] border border-[#7C3AED] text-white font-cute text-sm shadow-sm hover:brightness-110'
+          : 'btn-bouncy inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#D8B4E2] text-[#7C3AED] font-cute text-sm shadow-sm hover:bg-[#F3ECFB]';
+        adminBtn.innerHTML = isAdminMode ? '<span>🔓</span> 관리자 ON' : '<span>🔐</span> 관리자 모드';
+      }
+      if (adminPanel) {
+        adminPanel.classList.toggle('hidden', !isAdminMode);
+      }
+
       const sorted = [...state.candidates].sort((a, b) => b.votes - a.votes);
       const totalVotes = sorted.reduce((sum, c) => sum + c.votes, 0);
       document.getElementById('total-votes-num').textContent = `${totalVotes}표`;
@@ -1504,23 +1614,34 @@ x
         const color = VOTE_COLORS[idx % VOTE_COLORS.length];
         const isFirst = idx === 0 && c.votes > 0 && c.votes === maxVotes;
         return `
-          <div class="bg-[#FFFDFB] rounded-2xl p-3 border border-[#F3E5D8]">
-            <div class="flex items-center justify-between mb-1.5">
+          <div class="bg-[#FFFDFB] rounded-2xl p-3 border ${isAdminMode ? 'border-[#D8B4E2]' : 'border-[#F3E5D8]'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2">
                 ${isFirst ? '<span class="crown-bounce text-lg">👑</span>' : `<span class="w-5 h-5 rounded-full bg-[#F6EFE8] text-cocoa-light text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>`}
                 <span class="font-cute text-lg text-cocoa">${state.surname}${c.first}</span>
                 <span class="text-xs text-cocoa-light">${c.hanja}</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <span class="font-cute text-sm text-cocoa">${c.votes}표 (${pct}%)</span>
-                <button onclick="quickVote('${c.id}')" class="btn-bouncy px-2.5 py-1 rounded-full bg-[#FFF0EB] text-peach-dark text-[11px] font-cute border border-[#FFB5A7] hover:bg-peach hover:text-white">
-                  +1 투표
-                </button>
               </div>
             </div>
             <div class="w-full h-3 bg-[#F6EFE8] rounded-full overflow-hidden">
               <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${color};"></div>
             </div>
+            ${isAdminMode ? `
+              <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#E9D5FF] flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-[#7C3AED]">🛠️ 투표수 조절</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustCandidateVote('${c.id}', -1)" class="btn-bouncy w-7 h-7 rounded-full bg-[#F3ECFB] text-[#7C3AED] font-bold text-sm hover:bg-[#E9D5FF] flex items-center justify-center">−</button>
+                  <input type="number" min="0" max="9999" value="${c.votes}" onchange="setCandidateVote('${c.id}', this.value)"
+                    class="w-14 px-1.5 py-1 rounded-xl border border-[#D8B4E2] bg-white text-center text-xs font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-lavender" />
+                  <button type="button" onclick="adjustCandidateVote('${c.id}', 1)" class="btn-bouncy w-7 h-7 rounded-full bg-[#F3ECFB] text-[#7C3AED] font-bold text-sm hover:bg-[#E9D5FF] flex items-center justify-center">+</button>
+                  <button type="button" onclick="resetSingleCandidateVote('${c.id}')" class="btn-bouncy ml-1 px-2.5 py-1 rounded-full bg-[#FFF0EB] text-peach-dark border border-[#FFB5A7] text-[11px] font-cute hover:bg-peach hover:text-white">
+                    0으로 초기화
+                  </button>
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -1543,7 +1664,14 @@ x
                 <span class="font-cute text-sm text-cocoa">${cm.role}</span>
                 <span class="px-2 py-0.5 rounded-full bg-[#FFE5B4]/60 text-cocoa text-[10px] font-bold">→ ${state.surname}${cm.candidateName}</span>
               </div>
-              <span class="text-[10px] text-cocoa-light">${cm.time}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] text-cocoa-light">${cm.time}</span>
+                ${isAdminMode ? `
+                  <button type="button" onclick="deleteComment('${cm.id}')" title="댓글 삭제" class="w-5 h-5 rounded-full bg-[#FFE4E1] text-peach-dark text-[10px] font-bold flex items-center justify-center hover:bg-peach-dark hover:text-white transition">
+                    ✕
+                  </button>
+                ` : ''}
+              </div>
             </div>
             <p class="text-sm text-cocoa leading-snug break-words">${cm.text}</p>
           </div>
@@ -1554,13 +1682,168 @@ x
       selectEmoji(selectedEmoji);
     }
 
-    function quickVote(id) {
+    // ==========================================
+    // 관리자 모드 인증 & 투표수/댓글 관리 함수
+    // ==========================================
+    function handleAdminToggle() {
+      if (isAdminMode) {
+        lockAdminMode();
+      } else {
+        openAdminModal();
+      }
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      const input = document.getElementById('admin-pw-input');
+      const err = document.getElementById('admin-pw-error');
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setTimeout(() => { if (input) input.focus(); }, 60);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pw-input');
+      const err = document.getElementById('admin-pw-error');
+      const entered = (input?.value || '').trim();
+      const currentPw = state.adminPassword || '0711';
+
+      if (entered === currentPw) {
+        isAdminMode = true;
+        closeAdminModal();
+        renderVoteSection();
+        showToast('관리자 모드가 열렸어요! 투표수를 자유롭게 관리할 수 있어요.', '🔓');
+      } else {
+        if (err) err.classList.remove('hidden');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminMode = false;
+      pendingAdminAction = null;
+      cancelAdminConfirm();
+      togglePasswordChangeForm(false);
+      renderVoteSection();
+      showToast('관리자 모드를 잠갔어요.', '🔒');
+    }
+
+    function adjustCandidateVote(id, delta) {
+      if (!isAdminMode) return;
       const target = state.candidates.find(c => c.id === id);
       if (!target) return;
-      target.votes += 1;
+      target.votes = Math.max(0, (Number(target.votes) || 0) + delta);
       saveState();
       renderVoteSection();
-      showToast(`'${state.surname}${target.first}'에 소중한 한 표가 더해졌어요!`, '💖');
+    }
+
+    function setCandidateVote(id, rawVal) {
+      if (!isAdminMode) return;
+      const target = state.candidates.find(c => c.id === id);
+      if (!target) return;
+      const parsed = Math.max(0, Math.min(9999, parseInt(rawVal, 10) || 0));
+      target.votes = parsed;
+      saveState();
+      renderVoteSection();
+      showToast(`'${state.surname}${target.first}' 투표수를 ${parsed}표로 변경했어요.`, '🛠️');
+    }
+
+    function resetSingleCandidateVote(id) {
+      if (!isAdminMode) return;
+      const target = state.candidates.find(c => c.id === id);
+      if (!target) return;
+      target.votes = 0;
+      saveState();
+      renderVoteSection();
+      showToast(`'${state.surname}${target.first}' 투표수를 0표로 초기화했어요.`, '🔄');
+    }
+
+    function deleteComment(commentId) {
+      if (!isAdminMode) return;
+      state.comments = state.comments.filter(c => c.id !== commentId);
+      saveState();
+      renderVoteSection();
+      showToast('선택한 응원 메시지를 삭제했어요.', '🗑️');
+    }
+
+    function requestAdminConfirm(actionType) {
+      if (!isAdminMode) return;
+      pendingAdminAction = actionType;
+      const bar = document.getElementById('admin-confirm-bar');
+      const text = document.getElementById('admin-confirm-text');
+      if (!bar || !text) return;
+
+      text.textContent = actionType === 'resetVotes'
+        ? '⚠️ 투표함에 담긴 모든 이름의 득표수를 0표로 초기화할까요?'
+        : '⚠️ 도착한 모든 응원 메시지를 삭제할까요?';
+      bar.classList.remove('hidden');
+    }
+
+    function cancelAdminConfirm() {
+      pendingAdminAction = null;
+      const bar = document.getElementById('admin-confirm-bar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function executeAdminConfirm() {
+      if (!isAdminMode || !pendingAdminAction) return;
+      if (pendingAdminAction === 'resetVotes') {
+        state.candidates.forEach(c => { c.votes = 0; });
+        saveState();
+        renderVoteSection();
+        showToast('모든 이름의 투표수를 0표로 초기화했어요!', '🔄');
+      } else if (pendingAdminAction === 'resetComments') {
+        state.comments = [];
+        saveState();
+        renderVoteSection();
+        showToast('응원 메시지를 모두 비웠어요!', '🧹');
+      }
+      cancelAdminConfirm();
+    }
+
+    function togglePasswordChangeForm(forceState) {
+      const form = document.getElementById('admin-pw-form');
+      if (!form) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+      form.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        const input = document.getElementById('admin-new-pw');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+
+    function saveNewAdminPassword(e) {
+      e.preventDefault();
+      if (!isAdminMode) return;
+      const input = document.getElementById('admin-new-pw');
+      const nextPw = (input?.value || '').trim();
+      if (nextPw.length < 4) {
+        showToast('비밀번호는 4자리 이상으로 입력해 주세요.', '🔑');
+        return;
+      }
+      state.adminPassword = nextPw;
+      saveState();
+      togglePasswordChangeForm(false);
+      showToast('관리자 비밀번호가 안전하게 변경되었어요!', '🔑');
     }
 
     function submitVote(e) {
